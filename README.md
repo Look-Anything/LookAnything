@@ -120,7 +120,7 @@ To deploy online, run the same command on your server and point an authenticated
 
 We are actively preparing the public release. Resources will be added here as they become available.
 
-- ✅ Release pre-trained **model weights**.
+- [x] Release pre-trained **model weights**.
 - [ ] Release **cleaned code** for training and inference, with setup instructions.
 - [ ] Release **HoliGaze-Bench**.
 
