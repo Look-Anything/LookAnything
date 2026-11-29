@@ -16,6 +16,7 @@ Cheng Wang<sup>1</sup> · Yuqin Dai<sup>5</sup> · Yufei Huang<sup>2</sup> · Yo
   <a href="https://arxiv.org/abs/2611.32351"><img src="https://img.shields.io/badge/arXiv-2611.32351-B31B1B?style=flat&amp;labelColor=555" alt="arXiv paper 2611.32351" height="28"></a>
   <a href="https://look-anything.github.io/#demo"><img src="https://img.shields.io/badge/Watch-Demo-EA7B39?style=flat&amp;labelColor=555" alt="Watch Demo" height="28"></a>
   <a href="https://github.com/Look-Anything/LookAnything"><img src="https://img.shields.io/badge/GitHub-Code-0969DA?style=flat&amp;labelColor=555" alt="GitHub Code" height="28"></a>
+  <a href="https://huggingface.co/JYT4chenxiyuxi/LookAnything"><img src="https://img.shields.io/badge/Hugging%20Face-Model-FFD21E?style=flat&amp;labelColor=555" alt="Hugging Face Model" height="28"></a>
   <img src="https://img.shields.io/badge/Hugging%20Face-Dataset%20Coming%20Soon-A66B00?style=flat&amp;labelColor=555" alt="Hugging Face Dataset coming soon" height="28">
 </p>
 
@@ -57,10 +58,69 @@ The accompanying **HoliGaze** dataset contains **311K question-answer pairs**: a
 
 HoliGaze-Bench combines open-ended questions and multiple-choice questions. Its 8K evaluation pairs cover 6,143 images and are verified at the instance level.
 
+## 🚀 Quick Start
+
+### 1. Environment Setup
+
+Run these commands from the repository root.
+
+```bash
+conda create -n lookanything python=3.12 -y
+conda activate lookanything
+pip install -r requirements.txt
+```
+
+### 2. Model Weights
+
+Download the LA-2B inference checkpoint (4.15 GiB) from [Hugging Face](https://huggingface.co/JYT4chenxiyuxi/LookAnything/tree/main/LA-2B).
+
+```bash
+hf download JYT4chenxiyuxi/LookAnything --include "LA-2B/*" --local-dir checkpoints
+```
+
+Both inference scripts load `checkpoints/LA-2B/` by default. If you download the files manually, keep this layout.
+
+```text
+checkpoints/LA-2B/
+├── backbone/
+│   ├── config.json
+│   ├── generation_config.json
+│   └── model.safetensors
+├── attend_thing_aux.pt
+├── chat_template.jinja
+├── config.json
+├── processor_config.json
+├── tokenizer.json
+└── tokenizer_config.json
+```
+
+### 3. Inference
+
+Replace `path/to/image.jpg` with the image you want to process.
+
+```bash
+python predict.py --image path/to/image.jpg
+```
+
+The default task (`GTL`) predicts a gaze target point and prints the result as JSON. To change the task, prompt, or output fields, edit [`inference_config.json`](inference_config.json).
+
+### 4. Web Deployment
+
+Start the browser demo and HTTP API with `serve.py`.
+
+```bash
+python serve.py --host 127.0.0.1 --port 8000
+```
+
+Open the demo at [http://127.0.0.1:8000](http://127.0.0.1:8000). The API provides `GET /health` for readiness and `POST /predict` for inference.
+
+To deploy online, run the same command on your server and point an authenticated HTTPS reverse proxy to `127.0.0.1:8000`.
+
 ## 🛠️ To-Do List
 
 We are actively preparing the public release. Resources will be added here as they become available.
 
+- ✅ Release pre-trained **model weights**.
 - [ ] Release **cleaned code** for training and inference, with setup instructions.
 - [ ] Release **HoliGaze-Bench**.
 

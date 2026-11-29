@@ -1,0 +1,13 @@
+{
+  "image": "",
+  "checkpoint": "checkpoints/LA-2B",
+  "device": "auto",
+  "dtype": "auto",
+  "task": "GTL_POINT",
+  "prompt": "Where is the person looking at? Output only its normalized point as (x,y), using integer coordinates from 0 to 1000.",
+  "min_pixels": 12544,
+  "max_pixels": 451584,
+  "max_new_tokens": 128,
+  "output_modalities": ["query_point", "query_bbox", "text"],
+  "include_heatmap": false
+}
